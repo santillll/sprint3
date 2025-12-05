@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Consultas - Dashboard</title>
+  <link rel="stylesheet" href="consultas.css">
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <h2 class="logo">Dashboard Saúde</h2>
+    <nav class="menu">
+      <ul>
+        <li><a href="index.html">Dashboard</a></li>
+        <li><a href="consultas.html" class="active">Consultas</a></li>
+        <li><a href="config.html">Configurações</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <main class="content">
+    <header class="topbar">
+      <h1>Consultas</h1>
+    </header>
+
+    <!-- BOTÕES E BUSCA -->
+    <div class="actions">
+        <button class="new-btn">+ Nova Consulta</button>
+        <input type="text" id="search" placeholder="Buscar paciente...">
+    </div>
+
+    <!-- TABELA -->
+    <section class="table-section">
+      <h2>Consultas Agendadas</h2>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Paciente</th>
+            <th>Médico</th>
+            <th>Especialidade</th>
+            <th>Data</th>
+            <th>Hora</th>
+            <th>Status</th>
+            <th>Ação</th>
+          </tr>
+        </thead>
+
+        <tbody id="consulta-list">
+          <!-- Exemplo de consulta -->
+          <tr>
+            <td>Maria Silva</td>
+            <td>Dr. João</td>
+            <td>Cardiologia</td>
+            <td>10/12/2025</td>
+            <td>14:00</td>
+            <td><span class="status confirmada">Confirmada</span></td>
+            <td><button class="edit-btn">Editar</button></td>
+          </tr>
+
+          <tr>
+            <td>Pedro Santos</td>
+            <td>Dra. Ana</td>
+            <td>Dermatologia</td>
+            <td>15/12/2025</td>
+            <td>09:30</td>
+            <td><span class="status pendente">Pendente</span></td>
+            <td><button class="edit-btn">Editar</button></td>
+          </tr>
+        </tbody>
+      </table>
+ 
+    <!-- MODAL NOVA CONSULTA -->
+<div id="modalNovaConsulta" class="modal">
+  <div class="modal-content">
+    <h2>Nova Consulta</h2>
+
+    <label>Paciente</label>
+    <input type="text" id="novoPaciente" placeholder="Nome do paciente">
+
+    <label>Médico</label>
+    <input type="text" id="novoMedico" placeholder="Nome do médico">
+
+    <label>Especialidade</label>
+    <input type="text" id="novaEspecialidade" placeholder="Especialidade">
+
+    <label>Data</label>
+    <input type="date" id="novaData">
+
+    <label>Hora</label>
+    <input type="time" id="novaHora">
+
+    <div class="modal-actions">
+      <button id="salvarConsulta">Salvar</button>
+      <button id="fecharModal">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<style>
+/* ===== MODAL ===== */
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+  backdrop-filter: blur(3px);
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background: #fff;
+  width: 350px;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.25);
+  animation: fadeIn 0.3s ease;
+}
+
+.modal-content h2 {
+  margin-top: 0;
+  text-align: center;
+  color: #2563eb;
+}
+
+.modal-content label {
+  margin-top: 10px;
+  display: block;
+  font-weight: 600;
+}
+
+.modal-content input {
+  width: 100%;
+  padding: 8px;
+  margin-top: 4px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.modal-actions {
+  margin-top: 18px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.modal-actions button {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+#salvarConsulta {
+  background: #2563eb;
+  color: white;
+}
+
+#fecharModal {
+  background: #dc2626;
+  color: white;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+</style>
+
+   
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    </section>
+
+  </main>
+</div>
+
+<script src="consultas.js"></script>
+</body>
+</html>
+
+
+
+</stlyle>
+<style>
+  /* ===========================
+   ESTILO GERAL
+   =========================== */
+
+body {
+  font-family: "Poppins", sans-serif;
+  margin: 0;
+  background: #f4f4f4;
+}
+
+.container {
+  display: flex;
+}
+
+/* SIDEBAR */
+.sidebar {
+  width: 230px;
+  background: #1e3a8a;
+  color: white;
+  height: 100vh;
+  padding: 20px;
+}
+
+.sidebar .logo {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+}
+
+.sidebar a {
+  color: white;
+  text-decoration: none;
+  display: block;
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  transition: 0.3s;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+  background: #2563eb;
+}
+
+/* CONTEÚDO */
+.content {
+  flex: 1;
+  padding: 30px;
+}
+
+/* TÍTULO */
+.topbar h1 {
+  margin: 0;
+  color: #2d65af;
+}
+
+/* AÇÕES */
+.actions {
+  margin-top: 20px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.actions input {
+  padding: 8px;
+  width: 200px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.new-btn {
+  background: #2563eb;
+  color: white;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.new-btn:hover {
+  background: #1e40af;
+}
+
+/* TABELA */
+.table-section {
+  margin-top: 35px;
+}
+
+.table-section h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #2d65af;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+thead {
+  background: #e5e7eb;
+}
+
+thead th {
+  padding: 14px;
+  font-weight: 600;
+  text-align: center;
+}
+
+tbody td {
+  padding: 14px;
+  text-align: center;
+  border-bottom: 1px solid #eee;
+}
+
+/* Status */
+.status {
+  padding: 6px 12px;
+  border-radius: 12px;
+  font-weight: bold;
+}
+
+.confirmada {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.pendente {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+/* Edit Button */
+.edit-btn {
+  padding: 8px 14px;
+  border: none;
+  background: #2563eb;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.edit-btn:hover {
+  background: #1e40af;
+}
+</style>
+
+<script>
+// Abrir modal ao clicar no botão "Nova Consulta"
+const modal = document.getElementById("modalNovaConsulta");
+const newBtn = document.querySelector(".new-btn");
+
+newBtn.addEventListener("click", () => {
+    modal.style.display = "flex";
+});
+
+// Fechar modal
+document.getElementById("fecharModal").addEventListener("click", () => {
+    modal.style.display = "none";
+});
+
+function formatarData(dataISO) {
+    const partes = dataISO.split("-");
+    const dia = partes[0].slice(2);
+    const mes = partes[1];
+    const ano = partes[2];
+
+    return `${dia}/${mes}/${ano}`;
+}
+
+
+
+
+// Salvar nova consulta
+document.getElementById("salvarConsulta").addEventListener("click", () => {
+
+    const paciente = document.getElementById("novoPaciente").value;
+    const medico = document.getElementById("novoMedico").value;
+    const esp = document.getElementById("novaEspecialidade").value;
+    const data = document.getElementById("novaData").value;
+    // Formatar data (YYYY-MM-DD → DD/MM/YY)
+const dataFormatada = new Date(data).toLocaleDateString("pt-BR", {
+    day: "2-digit",
+    month: "2-digit",
+    year: "2-digit"
+});
+
+    const hora = document.getElementById("novaHora").value;
+
+      if (!paciente || !medico || !esp || !data || !hora) {
+        alert("Preencha todos os campos!");
+        return;
+    }
+
+    // Cria a linha nova
+    const tabela = document.getElementById("consulta-list");
+    const novaLinha = document.createElement("tr");
+
+    novaLinha.innerHTML = `
+        <td>${paciente}</td>
+        <td>${medico}</td>
+        <td>${esp}</td>
+        <td>${dataFormatada}</td>
+        <td>${hora}</td>
+        <td><span class="status pendente">Pendente</span></td>
+        <td>
+    <button class="view-btn">Ver</button>
+    <button class="edit-btn">Editar</button>
+    <button class="delete-btn">Excluir</button>
+   </td>
+
+    `;
+
+    tabela.appendChild(novaLinha);
+
+    // Fechar modal
+    modal.style.display = "none";
+
+    // Limpar campos
+    document.querySelectorAll("#modalNovaConsulta input").forEach(i => i.value = "");
+
+    alert("Consulta adicionada com sucesso!");
+
+});
+
+document.addEventListener("DOMContentLoaded", () => {
+
+  // variável global que guarda a <tr> sendo editada
+  let consultaSelecionada = null;
+
+  // elementos do modal (certifique-se que existem no HTML)
+  const modalEditar = document.getElementById("modalEditarConsulta");
+  const inputPaciente = document.getElementById("editarPaciente");
+  const inputMedico = document.getElementById("editarMedico");
+  const inputEsp = document.getElementById("editarEspecialidade");
+  const inputData = document.getElementById("editarData");
+  const inputHora = document.getElementById("editarHora");
+  const btnSalvarEdicao = document.getElementById("salvarEdicao");
+  const btnCancelarEdicao = document.getElementById("cancelarEdicao");
+
+  if (!modalEditar || !inputPaciente || !inputMedico || !inputEsp || !inputData || !inputHora || !btnSalvarEdicao || !btnCancelarEdicao) {
+    console.warn("Modal de edição ou algum input não encontrado. Verifique IDs no HTML.");
+    return;
+  }
+
+  const tbody = document.getElementById("consulta-list");
+  if (!tbody) {
+    console.warn("Elemento #consulta-list não encontrado.");
+    return;
+  }
+
+  // --- Funções utilitárias de data --- //
+
+  // Tenta converter string de data da tabela para YYYY-MM-DD (para preencher input type=date)
+  function parseDataParaInput(dataStr) {
+    // Possíveis formatos: "DD/MM/YY", "DD/MM/YYYY", "YYYY-MM-DD"
+    if (!dataStr) return "";
+
+    // Se já estiver no formato ISO simples
+    if (/^\d{4}-\d{2}-\d{2}$/.test(dataStr)) return dataStr;
+
+    // Se formato com barras: DD/MM/YY ou DD/MM/YYYY
+    const partes = dataStr.split("/");
+    if (partes.length === 3) {
+      let [d, m, y] = partes.map(p => p.trim());
+      if (y.length === 2) y = "20" + y; // 25 -> 2025
+      // garantir padding
+      d = d.padStart(2, "0");
+      m = m.padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    // fallback: tenta criar Date e formatar
+    const dt = new Date(dataStr);
+    if (!isNaN(dt)) {
+      const yyyy = dt.getFullYear();
+      const mm = String(dt.getMonth() + 1).padStart(2, "0");
+      const dd = String(dt.getDate()).padStart(2, "0");
+      return `${yyyy}-${mm}-${dd}`;
+    }
+
+    return "";
+  }
+
+  // Formata YYYY-MM-DD para DD/MM/YY (ou aceita Date)
+  function formatarParaTabela(dataISOorDate) {
+    let d;
+    if (typeof dataISOorDate === "string") d = new Date(dataISOorDate);
+    else d = dataISOorDate;
+
+    if (isNaN(d)) {
+      // se não for Date válido, tenta interpretar string DD/MM/YY etc e devolver algo
+      if (typeof dataISOorDate === "string" && dataISOorDate.includes("/")) {
+        // normaliza DD/MM/YY -> retorna como está
+        const partes = dataISOorDate.split("/");
+        if (partes.length === 3) {
+          // garantir dois dígitos no ano
+          const yy = partes[2].length === 4 ? partes[2].slice(-2) : partes[2];
+          return `${partes[0].padStart(2, "0")}/${partes[1].padStart(2, "0")}/${yy}`;
+        }
+      }
+      return dataISOorDate;
+    }
+
+    const dd = String(d.getUTCDate()).padStart(2, "0");
+    const mm = String(d.getUTCMonth() + 1).padStart(2, "0");
+    const yy = String(d.getUTCFullYear()).slice(-2);
+    return `${dd}/${mm}/${yy}`;
+  }
+
+  // --- Delegação de evento: abrir modal ao clicar em qualquer .edit-btn dentro do tbody --- //
+  tbody.addEventListener("click", (ev) => {
+    const btn = ev.target.closest(".edit-btn");
+    if (!btn) return; // não é um clique em botão editar
+
+    // encontrou o botão: pega a linha
+    const tr = btn.closest("tr");
+    if (!tr) return;
+
+    consultaSelecionada = tr;
+
+    // pega valores da linha (assume ordem: paciente, medico, especialidade, data, hora, ...)
+    const paciente = tr.children[0]?.textContent?.trim() ?? "";
+    const medico = tr.children[1]?.textContent?.trim() ?? "";
+    const esp = tr.children[2]?.textContent?.trim() ?? "";
+    const dataTabela = tr.children[3]?.textContent?.trim() ?? "";
+    const hora = tr.children[4]?.textContent?.trim() ?? "";
+
+    // preencher inputs
+    inputPaciente.value = paciente;
+    inputMedico.value = medico;
+    inputEsp.value = esp;
+    inputHora.value = hora;
+
+    // formatar para input date
+    inputData.value = parseDataParaInput(dataTabela);
+
+    // mostrar modal (usando flex para centralizar)
+    modalEditar.style.display = "flex";
+  });
+
+  // fechar modal (cancelar)
+  btnCancelarEdicao.addEventListener("click", () => {
+    modalEditar.style.display = "none";
+    consultaSelecionada = null;
+  });
+
+  // salvar edição
+  btnSalvarEdicao.addEventListener("click", () => {
+    if (!consultaSelecionada) {
+      alert("Erro interno: nenhuma consulta selecionada.");
+      return;
+    }
+
+    const paciente = inputPaciente.value.trim();
+    const medico = inputMedico.value.trim();
+    const esp = inputEsp.value.trim();
+    const data = inputData.value; // YYYY-MM-DD
+    const hora = inputHora.value.trim();
+
+    if (!paciente || !medico || !esp || !data || !hora) {
+      alert("Preencha todos os campos!");
+      return;
+    }
+
+    // formata data para DD/MM/YY para mostrar na tabela
+    const dataFinal = formatarParaTabela(data);
+
+    // atualiza célular por célular (preservando outras colunas)
+    consultaSelecionada.children[0].textContent = paciente;
+    consultaSelecionada.children[1].textContent = medico;
+    consultaSelecionada.children[2].textContent = esp;
+    consultaSelecionada.children[3].textContent = dataFinal;
+    consultaSelecionada.children[4].textContent = hora;
+
+    // fecha modal
+    modalEditar.style.display = "none";
+    consultaSelecionada = null;
+
+    alert("Consulta atualizada com sucesso!");
+  });
+
+  // fechar modal clicando fora da caixa (opcional)
+  modalEditar.addEventListener("click", (ev) => {
+    if (ev.target === modalEditar) {
+      modalEditar.style.display = "none";
+      consultaSelecionada = null;
+    }
+  });
+
+}); // DOMContentLoaded
+</script>
+
+
+<!-- ==========================
+      MODAL: VER CONSULTA
+     ========================== -->
+<div id="modalVer" class="modal">
+  <div class="modal-content">
+    <h2>Detalhes da Consulta</h2>
+
+    <p><strong>Paciente:</strong> <span id="verPaciente"></span></p>
+    <p><strong>Médico:</strong> <span id="verMedico"></span></p>
+    <p><strong>Especialidade:</strong> <span id="verEspecialidade"></span></p>
+    <p><strong>Data:</strong> <span id="verData"></span></p>
+    <p><strong>Hora:</strong> <span id="verHora"></span></p>
+    <p><strong>Status:</strong> <span id="verStatus"></span></p>
+
+    <button id="fecharVer" class="btn-cancelar">Fechar</button>
+  </div>
+</div>
+
+<!-- ==========================
+      MODAL: EDITAR CONSULTA
+     ========================== -->
+<div id="modalEditar" class="modal">
+  <div class="modal-content">
+      <h2>Editar Consulta</h2>
+
+      <label>Paciente:</label>
+      <input type="text" id="editPaciente">
+
+      <label>Médico:</label>
+      <input type="text" id="editMedico">
+
+      <label>Especialidade:</label>
+      <input type="text" id="editEspecialidade">
+
+      <label>Data:</label>
+      <input type="date" id="editData">
+
+      <label>Hora:</label>
+      <input type="time" id="editHora">
+
+      <div class="modal-buttons">
+          <button id="salvarEdicao" class="btn-salvar">Salvar</button>
+          <button id="fecharModalEdicao" class="btn-cancelar">Cancelar</button>
+      </div>
+  </div>
+</div>
+
+<!-- ==========================
+      MODAL: EXCLUIR CONSULTA
+     ========================== -->
+<div id="modalExcluir" class="modal">
+  <div class="modal-content">
+      <h2>Excluir Consulta</h2>
+      <p>Tem certeza que deseja excluir esta consulta?</p>
+
+      <div class="modal-buttons">
+          <button id="confirmarExcluir" class="btn-salvar" style="background:red">Excluir</button>
+          <button id="fecharExcluir" class="btn-cancelar">Cancelar</button>
+      </div>
+  </div>
+</div>
+ 
+
+<style>
+/* ===========================
+   MODAIS
+   =========================== */
+   
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.55);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    width: 380px;
+    background: #fff;
+    padding: 25px;
+    border-radius: 12px;
+    animation: fadeIn .2s ease;
+}
+
+.modal-content h2 {
+    margin-top: 0;
+    text-align: center;
+    color: #2563eb;
+}
+
+.modal-buttons {
+    margin-top: 20px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.btn-cancelar, .btn-salvar {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.btn-salvar { background: #2563eb; color: #fff; }
+.btn-cancelar { background: #777; color: #fff; }
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(.9); }
+    to   { opacity: 1; transform: scale(1); }
+}
+
+</style>
+
+
+
+<script>
+let linhaSelecionada = null;
+
+/* =====================
+   BOTÃO VER CONSULTA
+   ===================== */
+document.querySelectorAll(".view-btn").forEach(btn => {
+    btn.addEventListener("click", (e) => {
+        linhaSelecionada = e.target.closest("tr");
+
+        document.getElementById("verPaciente").textContent = linhaSelecionada.children[0].textContent;
+        document.getElementById("verMedico").textContent = linhaSelecionada.children[1].textContent;
+        document.getElementById("verEspecialidade").textContent = linhaSelecionada.children[2].textContent;
+        document.getElementById("verData").textContent = linhaSelecionada.children[3].textContent;
+        document.getElementById("verHora").textContent = linhaSelecionada.children[4].textContent;
+        document.getElementById("verStatus").textContent = linhaSelecionada.children[5].textContent;
+
+        document.getElementById("modalVer").style.display = "flex";
+    });
+});
+
+document.getElementById("fecharVer").addEventListener("click", () => {
+    document.getElementById("modalVer").style.display = "none";
+});
+
+/* =====================
+   BOTÃO EDITAR CONSULTA
+   ===================== */
+document.querySelectorAll(".edit-btn").forEach(btn => {
+    btn.addEventListener("click", (e) => {
+
+        linhaSelecionada = e.target.closest("tr");
+
+        document.getElementById("editPaciente").value = linhaSelecionada.children[0].textContent;
+        document.getElementById("editMedico").value = linhaSelecionada.children[1].textContent;
+        document.getElementById("editEspecialidade").value = linhaSelecionada.children[2].textContent;
+
+        let data = linhaSelecionada.children[3].textContent;  
+        const [d, m, y] = data.split("/");
+        document.getElementById("editData").value = `20${y}-${m}-${d}`;
+
+        document.getElementById("editHora").value = linhaSelecionada.children[4].textContent;
+
+        document.getElementById("modalEditar").style.display = "flex";
+    });
+});
+
+document.getElementById("fecharModalEdicao").addEventListener("click", () => {
+    document.getElementById("modalEditar").style.display = "none";
+});
+
+/* =====================
+   SALVAR ALTERAÇÃO
+   ===================== */
+document.getElementById("salvarEdicao").addEventListener("click", () => {
+
+    const paciente = document.getElementById("editPaciente").value;
+    const medico = document.getElementById("editMedico").value;
+    const esp = document.getElementById("editEspecialidade").value;
+    const data = document.getElementById("editData").value;
+    const hora = document.getElementById("editHora").value;
+
+    const partes = data.split("-");
+    const dataFinal = `${partes[2]}/${partes[1]}/${partes[0].slice(2)}`;
+
+    linhaSelecionada.children[0].textContent = paciente;
+    linhaSelecionada.children[1].textContent = medico;
+    linhaSelecionada.children[2].textContent = esp;
+    linhaSelecionada.children[3].textContent = dataFinal;
+    linhaSelecionada.children[4].textContent = hora;
+
+    document.getElementById("modalEditar").style.display = "none";
+    alert("Consulta editada com sucesso!");
+});
+
+/* =====================
+   EXCLUIR CONSULTA
+   ===================== */
+document.querySelectorAll(".delete-btn").forEach(btn => {
+    btn.addEventListener("click", (e) => {
+
+        linhaSelecionada = e.target.closest("tr");
+
+        document.getElementById("modalExcluir").style.display = "flex";
+    });
+});
+
+document.getElementById("fecharExcluir").addEventListener("click", () => {
+    document.getElementById("modalExcluir").style.display = "none";
+});
+
+document.getElementById("confirmarExcluir").addEventListener("click", () => {
+
+    linhaSelecionada.remove();
+    linhaSelecionada = null;
+
+    document.getElementById("modalExcluir").style.display = "none";
+    alert("Consulta excluída!");
+});
+
+</script>
+<body>
